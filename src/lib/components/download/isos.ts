@@ -8,7 +8,7 @@ export const INSTALL_GUIDE_URL = 'https://help.blossomos.org/help/user/install-g
 // human-readable codename, so this is hardcoded until the CDN JSON exposes one. Update this
 // when the next codenamed release ships.
 export const CODENAME = '0.3.3 Alpha';
-export const CHANGELOG_URL = 'https://help.blossomos.org/help/changelog/alpha-3';
+export const CHANGELOG_URL = 'https://help.blossomos.org/latestchangelog';
 
 export type IsoData = { name: string; sha256: string };
 

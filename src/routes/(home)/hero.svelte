@@ -15,7 +15,7 @@
 		icon={SparklesIcon}
 		badge={m.home_alpha3_badge()}
 		text={m.home_alpha3_text()}
-		href="https://help.blossomos.org/help/changelog/alpha-3"
+		href="https://help.blossomos.org/latestchangelog"
 		cta={m.home_alpha3_cta()}
 	/>
 	<Desktop />
