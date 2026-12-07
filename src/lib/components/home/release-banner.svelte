@@ -17,7 +17,7 @@
 	</span>
 	<span class="text-foreground">{m.home_alpha3_text()}</span>
 	<a
-		href="https://help.blossomos.org/help/changelog/alpha-3"
+		href="https://help.blossomos.org/latestchangelog"
 		target="_blank"
 		rel="noreferrer"
 		class="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-2 hover:text-primary/80"
