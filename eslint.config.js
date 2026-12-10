@@ -37,5 +37,14 @@ export default defineConfig(
 				svelteConfig
 			}
 		}
+	},
+	{
+		files: [
+			'src/lib/components/ui/**',
+			'src/lib/components/navbar/**',
+			'src/lib/components/footer/**',
+			'src/lib/components/desktop/**'
+		],
+		rules: { 'svelte/no-navigation-without-resolve': 'off' }
 	}
 );

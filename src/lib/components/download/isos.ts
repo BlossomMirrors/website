@@ -2,12 +2,16 @@ import * as m from '$lib/paraglide/messages';
 
 export const ISO_CDN = 'https://cdn.blossomos.org/iso';
 export const SWITCH_CDN = 'https://cdn.blossomos.org/switch';
+export const SWITCH_BUILDS = [
+	{ os: 'windows', label: 'Windows', href: `${SWITCH_CDN}/blossomos-switch.exe` },
+	{ os: 'mac', label: 'macOS', href: `${SWITCH_CDN}/blossomos-switch.dmg` }
+] as const;
 export const INSTALL_GUIDE_URL = 'https://help.blossomos.org/help/user/install-guide';
 
 // The ISO metadata endpoint only returns a date-based version (e.g. "2026.08.05"), not a
 // human-readable codename, so this is hardcoded until the CDN JSON exposes one. Update this
 // when the next codenamed release ships.
-export const CODENAME = '0.3.3 Alpha';
+export const CODENAME = '0.3.5 Alpha';
 export const CHANGELOG_URL = 'https://help.blossomos.org/latestchangelog';
 
 export type IsoData = { name: string; sha256: string };

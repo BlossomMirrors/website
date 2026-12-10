@@ -3,6 +3,7 @@
 	import Button from '$lib/components/ui/button/button.svelte';
 	import Input from '$lib/components/ui/input/input.svelte';
 	import posthog from 'posthog-js';
+	import { cn } from '$lib/utils';
 
 	let {
 		class: className = '',
@@ -43,7 +44,7 @@
 	}
 </script>
 
-<div class={className}>
+<div class={cn('flex flex-col gap-1.5', className)}>
 	{#if status === 'success'}
 		<p class="text-sm text-primary">{m.newsletter_success()}</p>
 	{:else}
@@ -68,7 +69,7 @@
 			</Button>
 		</form>
 		{#if status === 'error'}
-			<p class="mt-1.5 text-xs text-destructive">{m.newsletter_error()}</p>
+			<p class="text-xs text-destructive">{m.newsletter_error()}</p>
 		{/if}
 	{/if}
 </div>

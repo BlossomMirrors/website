@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import IconArrowUp from '@tabler/icons-svelte/icons/arrow-up';
+	import { Button } from '$lib/components/ui/button';
 
 	let { label = 'Scroll to top' }: { label?: string } = $props();
 
@@ -20,11 +21,12 @@
 </script>
 
 {#if visible}
-	<button
+	<Button
 		onclick={scrollToTop}
-		class="fixed right-6 bottom-6 z-50 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition-all hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+		size="icon"
+		class="fixed right-6 bottom-6 z-50 rounded-full"
 		aria-label={label}
 	>
-		<IconArrowUp size={18} stroke={1.25} />
-	</button>
+		<IconArrowUp stroke={1.25} />
+	</Button>
 {/if}

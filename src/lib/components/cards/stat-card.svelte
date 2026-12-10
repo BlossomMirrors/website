@@ -8,7 +8,7 @@
 	}: { value: string | number; label: string; reveal?: number | false } = $props();
 </script>
 
-<Card {reveal} class="p-6">
+<Card {reveal} class="gap-1 p-6">
 	<p class="font-serif text-4xl">{value}</p>
-	<p class="mt-1 text-sm text-muted-foreground">{label}</p>
+	<p class="text-sm text-muted-foreground">{label}</p>
 </Card>

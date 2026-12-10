@@ -25,9 +25,9 @@
 	use:revealAction={reveal}
 >
 	<IconTile {icon} size="xs" class="mt-0.5" />
-	<div>
+	<div class={cn('flex flex-col', card ? 'gap-0.5' : 'gap-1')}>
 		<p class={cn('font-semibold', card && 'text-sm')}>{title}</p>
-		<p class={cn('text-sm text-muted-foreground', card ? 'mt-0.5' : 'mt-1 leading-relaxed')}>
+		<p class={cn('text-sm text-muted-foreground', !card && 'leading-relaxed')}>
 			{body}
 		</p>
 	</div>

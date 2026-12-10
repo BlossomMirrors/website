@@ -16,9 +16,9 @@
 			class="h-20 w-full rounded-xl object-cover sm:w-32 sm:shrink-0"
 		/>
 	{/if}
-	<div class="flex-1">
+	<div class="flex flex-1 flex-col gap-1">
 		<p class="font-semibold">{event.title}</p>
-		<EventMeta {event} inline class="mt-1" />
+		<EventMeta {event} inline />
 	</div>
 	{#if event.talkHref}
 		<Button href={event.talkHref} size="sm">

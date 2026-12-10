@@ -4,7 +4,7 @@
 	import * as m from '$lib/paraglide/messages';
 	import { formatDateRange, type Event } from '$lib/events';
 	import { cn } from '$lib/utils';
-	import Badge from '$lib/components/elements/badge.svelte';
+	import { Badge } from '$lib/components/ui/badge';
 
 	let {
 		event,
@@ -16,9 +16,9 @@
 
 {#snippet badge()}
 	{#if event.online}
-		<Badge tone="primary-outline" class="font-normal">{m.events_online()}</Badge>
+		<Badge variant="primary" class="font-normal">{m.events_online()}</Badge>
 	{:else if inPerson}
-		<Badge tone="outline" class="font-normal">{m.events_in_person()}</Badge>
+		<Badge variant="outline" class="font-normal">{m.events_in_person()}</Badge>
 	{/if}
 {/snippet}
 

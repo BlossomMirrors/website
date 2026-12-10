@@ -6,7 +6,6 @@
 
 <PageHero
 	icon={UsersIcon}
-	eyebrow={m.community()}
 	title={m.community_discover()}
 	subtitle={m.community_hero_body()}
 	class="max-w-4xl"

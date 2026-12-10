@@ -9,11 +9,7 @@
 	const { upcoming } = splitEvents();
 </script>
 
-<Section
-	class="mt-20"
-	eyebrow={m.events_upcoming_subheader()}
-	title={m.events_upcoming_subheader()}
->
+<Section title={m.events_upcoming_subheader()}>
 	{#if upcoming.length > 0}
 		<Grid cols={2} gap="lg">
 			{#each upcoming as event, i (event.id)}

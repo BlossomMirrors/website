@@ -8,7 +8,7 @@
 </script>
 
 {#if past.length > 0}
-	<Section class="mt-20" eyebrow={m.events_past_subheader()} title={m.events_past_subheader()}>
+	<Section title={m.events_past_subheader()}>
 		<EventList events={past} />
 	</Section>
 {/if}

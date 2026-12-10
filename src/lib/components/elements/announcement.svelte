@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { reveal as revealAction } from '$lib/actions/reveal';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-	import Badge from './badge.svelte';
+	import { Badge } from '$lib/components/ui/badge';
 	import TextLink from './text-link.svelte';
 	import type { IconComponent } from './icon-tile.svelte';
 
@@ -26,7 +26,7 @@
 	class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-center text-sm sm:text-base"
 	use:revealAction={reveal}
 >
-	<Badge class="px-2.5 font-semibold tracking-wide uppercase">
+	<Badge variant="primary" class="px-2.5 font-semibold tracking-wide uppercase">
 		{#if Icon}
 			<Icon size={12} />
 		{/if}

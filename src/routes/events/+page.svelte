@@ -11,7 +11,7 @@
 
 <PageMeta title={m.events()} description={m.events_subtitle()} />
 
-<Page>
+<Page class="gap-20">
 	<Hero />
 	<Live />
 	<Upcoming />

@@ -10,7 +10,7 @@
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Select from '$lib/components/ui/select/index.js';
-	import Badge from '$lib/components/elements/badge.svelte';
+	import { Badge } from '$lib/components/ui/badge';
 	import SmartLink from '$lib/components/elements/smart-link.svelte';
 	import TextLink from '$lib/components/elements/text-link.svelte';
 	import WindowsIcon from '$lib/components/icons/windows.svelte';
@@ -26,7 +26,7 @@
 		INSTALL_GUIDE_URL,
 		OFFLINE_ISOS,
 		ONLINE_ISO,
-		SWITCH_CDN,
+		SWITCH_BUILDS,
 		detectGPU,
 		fetchIso,
 		isoUrl,
@@ -87,17 +87,13 @@
 	// a flat gradient layered over the opaque card colour so the bird behind the cards stays hidden.
 	function cardClass(recommended: boolean) {
 		return cn(
-			'rounded-2xl border bg-card p-6 shadow-sm',
+			'flex flex-col gap-2.5 rounded-2xl border bg-card p-6 shadow-sm',
 			recommended
 				? 'border-primary-500/40 bg-linear-to-b from-primary-500/10 to-primary-500/10'
 				: 'border-border'
 		);
 	}
 
-	const SWITCH_BUILDS = [
-		{ os: 'windows', label: 'Windows', href: `${SWITCH_CDN}/blossomos-switch.exe` },
-		{ os: 'mac', label: 'macOS', href: `${SWITCH_CDN}/blossomos-switch.dmg` }
-	] as const;
 	// Put the visitor's own platform first.
 	const switchBuilds = $derived(
 		[...SWITCH_BUILDS].sort((a, b) => Number(b.os === os) - Number(a.os === os))
@@ -108,7 +104,7 @@
 <DownloadThanksDialog bind:open={thanksOpen} />
 
 <div
-	class="relative grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)_20rem] xl:gap-x-14"
+	class="relative grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)_20rem] xl:gap-x-14"
 >
 	<!-- Decorative bird, 806px wide (80% of the 1008x792 original). The upper wing is centred in the
 	     gap between the download cards and the newsletter card: its centre of mass is at x=210 in the
@@ -125,11 +121,11 @@
 	</div>
 
 	<!-- Title -->
-	<div class="w-full max-w-xl lg:col-start-1 lg:row-start-1">
+	<div class="flex w-full max-w-xl flex-col gap-2 lg:col-start-1 lg:row-start-1">
 		<h1 class="relative z-10 font-serif text-4xl md:text-5xl">
 			<span class="sr-only">BlossomOS </span>{CODENAME}
 		</h1>
-		<div class="relative z-10 mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+		<div class="relative z-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
 			{#if releaseDate}
 				<p class="text-muted-foreground">{releaseDate}</p>
 			{:else}
@@ -146,7 +142,7 @@
 	</div>
 
 	<!-- Downloads; shares a row with the newsletter so both cards start at the same height -->
-	<div class="w-full max-w-xl lg:col-start-1 lg:row-start-2">
+	<div class="flex w-full max-w-xl flex-col gap-8 lg:col-start-1 lg:row-start-2">
 		<div class="relative z-10 flex flex-col gap-4">
 			{#each sections as section (section)}
 				{#if section === 'switch'}
@@ -157,7 +153,7 @@
 			{/each}
 		</div>
 
-		<p class="mt-8 text-sm text-muted-foreground">
+		<p class="text-sm text-muted-foreground">
 			{m.downloads_install_note()}
 			<TextLink href={INSTALL_GUIDE_URL} tone="primary">{m.downloads_install_link()}</TextLink>
 		</p>
@@ -165,13 +161,15 @@
 
 	<!-- Newsletter -->
 	<aside
-		class="relative z-10 rounded-2xl border border-border bg-card p-6 shadow-sm lg:col-start-3 lg:row-start-2"
+		class="relative z-10 flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm lg:col-start-3 lg:row-start-2"
 	>
-		<h2 class="font-serif text-2xl">{m.newsletter_label()}</h2>
-		<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-			{m.downloads_newsletter_body()}
-		</p>
-		<NewsletterForm layout="stacked" label={m.newsletter_email_label()} class="mt-5" />
+		<div class="flex flex-col gap-2">
+			<h2 class="font-serif text-2xl">{m.newsletter_label()}</h2>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				{m.downloads_newsletter_body()}
+			</p>
+		</div>
+		<NewsletterForm layout="stacked" label={m.newsletter_email_label()} />
 	</aside>
 </div>
 
@@ -184,12 +182,12 @@
 {/snippet}
 
 {#snippet header(icon: Snippet, title: string, recommended: boolean, aside?: Snippet)}
-	<div class="mb-2.5 flex items-center justify-between gap-4">
+	<div class="flex items-center justify-between gap-4">
 		<div class="flex items-center gap-2 font-medium">
 			{@render icon()}
 			{title}
 			{#if recommended}
-				<Badge>{m.recommended()}</Badge>
+				<Badge variant="primary">{m.recommended()}</Badge>
 			{/if}
 		</div>
 		{@render aside?.()}
@@ -202,7 +200,7 @@
 
 {#snippet switchLink()}
 	<TextLink
-		href="/switch"
+		href="#switch"
 		tone="primary"
 		class="inline-flex items-center gap-0.5 text-sm no-underline hover:underline"
 	>
@@ -234,7 +232,7 @@
 				</Button>
 			{/each}
 		</div>
-		<p class="mt-2 text-xs leading-relaxed text-muted-foreground">{m.downloads_switch_desc()}</p>
+		<p class="text-xs leading-relaxed text-muted-foreground">{m.downloads_switch_desc()}</p>
 	</section>
 {/snippet}
 
@@ -267,7 +265,7 @@
 		{#if loading}
 			<div class="loading-glare h-11 w-44 rounded-[var(--radius-button)] bg-muted"></div>
 		{:else if !selectedData}
-			<Button disabled>{m.iso_unavailable()}</Button>
+			<Button disabled class="self-start">{m.iso_unavailable()}</Button>
 		{:else}
 			<Button
 				href={isoUrl(selectedData)}
@@ -285,11 +283,11 @@
 				{m.downloads_download_now()}
 			</Button>
 		{/if}
-		<p class="mt-2 text-xs leading-relaxed text-muted-foreground">
+		<p class="text-xs leading-relaxed text-muted-foreground">
 			{selectedIso.description()}
 		</p>
 		{#if selectedData}
-			<Checksum data={selectedData} {os} class="mt-3" />
+			<Checksum data={selectedData} {os} />
 		{/if}
 	</section>
 {/snippet}

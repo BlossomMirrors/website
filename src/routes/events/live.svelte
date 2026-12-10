@@ -9,8 +9,8 @@
 </script>
 
 {#if live.length > 0}
-	<Section class="mt-20">
-		<LiveLabel class="mb-8" />
+	<Section class="flex flex-col gap-8">
+		<LiveLabel />
 		<Grid cols={3}>
 			{#each live as event, i (event.id)}
 				<EventCard {event} live reveal={i * 70} />

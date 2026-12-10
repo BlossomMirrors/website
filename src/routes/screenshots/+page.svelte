@@ -8,7 +8,7 @@
 
 <PageMeta title={m.screenshots_nav()} description={m.screenshots_subtitle()} />
 
-<Page>
+<Page class="gap-16">
 	<Hero />
 	<Gallery />
 </Page>

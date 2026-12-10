@@ -1,0 +1,16 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<svg x="22" y="22" width="212" height="212" viewBox="0 0 240 240">
+		<rect width="240" height="240" fill="#e3ebff" />
+		<g
+			transform="matrix(8.4199372,0,0,8.4199372,18.960754,18.960754)"
+			stroke="#2140ff"
+			stroke-width="1"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		>
+			<path d="m 7,6 h 3.5 V 8.5 H 7 Z" />
+			<path d="M 13.5,6 H 17 v 2.5 h -3.5 z" />
+			<rect x="4" y="8.5" width="16" height="9.5" rx="1.5" />
+		</g>
+	</svg>
+</svg>

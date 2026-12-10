@@ -10,12 +10,16 @@
 	import posthog from 'posthog-js';
 	import { resolve } from '$app/paths';
 	import IsoRow from './iso-row.svelte';
+	import { Button } from '$lib/components/ui/button/index.js';
+	import { Badge } from '$lib/components/ui/badge';
+	import WindowsIcon from '$lib/components/icons/windows.svelte';
+	import { AppleIcon } from '$lib/components/icons/apple/index.svelte';
 	import {
 		CODENAME,
 		ONLINE_ISO,
 		OFFLINE_ISOS,
+		SWITCH_BUILDS,
 		detectGPU,
-		detectOS,
 		fetchIso,
 		type DesktopOS,
 		type IsoData,
@@ -23,11 +27,10 @@
 	} from './isos';
 	import DownloadThanksDialog from './download-thanks-dialog.svelte';
 
-	let { class: className = '' }: { class?: string } = $props();
+	let { os, class: className = '' }: { os: DesktopOS; class?: string } = $props();
 
 	let isoData = $state<Record<string, IsoData | null>>({});
 	let gpu = $state<'nvidia' | 'other'>('other');
-	let os = $state<DesktopOS>('other');
 	let loading = $state(true);
 
 	const version = useVersion();
@@ -35,7 +38,6 @@
 	onMount(() => {
 		gpu = detectGPU();
 		rafId = requestAnimationFrame(loop);
-		os = detectOS(navigator.userAgent);
 		// The card fetches the standard offline ISO too, so it can fall back to it whenever the
 		// online ISO has not been published to the CDN yet.
 		const variants = [ONLINE_ISO, OFFLINE_ISOS[0]];
@@ -86,6 +88,10 @@
 		}));
 	}
 
+	const switchBuilds = $derived(
+		[...SWITCH_BUILDS].sort((a, b) => Number(b.os === os) - Number(a.os === os))
+	);
+
 	const isos = $derived.by(() => {
 		const online = toRows([ONLINE_ISO], true);
 		if (loading || online[0].data) return online;
@@ -99,27 +105,62 @@
 	<!-- Header -->
 	<div class="flex items-center gap-4 border-b border-border px-6 py-5">
 		<div
-			class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+			class="flex size-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary"
 		>
 			<Disc3 class="size-6" style="transform: rotate({rotation}deg)" />
 		</div>
-		<div class="min-w-0 flex-1">
+		<div class="flex min-w-0 flex-1 flex-col gap-1.5">
 			<p class="font-semibold">BlossomOS</p>
 			{#if version.current}
-				<p class="mt-1.5 text-xs text-muted-foreground">
+				<p class="text-xs text-muted-foreground">
 					{m.download_version({ version: version.current, codename: CODENAME })}
 				</p>
 			{:else}
-				<div class="loading-glare mt-1.5 h-4 w-28 rounded bg-muted"></div>
+				<div class="loading-glare h-4 w-28 rounded bg-muted"></div>
 			{/if}
 		</div>
 	</div>
 
 	<!-- ISO options -->
 	<div class="flex flex-col divide-y divide-border">
-		{#each isos as iso (iso.label)}
-			<IsoRow {iso} {loading} {os} ondownload={(_, label) => announceDownload(label)} />
-		{/each}
+		{#if os === 'other'}
+			{#each isos as iso (iso.label)}
+				<IsoRow {iso} {loading} {os} ondownload={(_, label) => announceDownload(label)} />
+			{/each}
+		{:else}
+			<div class="flex flex-col gap-3 bg-primary/3 px-6 py-4 sm:flex-row sm:items-center sm:gap-4">
+				<div class="flex min-w-0 flex-1 flex-col gap-1">
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="text-sm font-medium">BlossomOS Switch</span>
+						<Badge variant="primary">{m.recommended()}</Badge>
+					</div>
+					<p class="text-xs leading-relaxed text-muted-foreground">{m.downloads_switch_desc()}</p>
+				</div>
+				<div class="flex shrink-0 flex-wrap gap-2">
+					{#each switchBuilds as build (build.os)}
+						<Button
+							href={build.href}
+							target="_self"
+							download
+							variant={os === build.os ? 'primary' : 'default'}
+							size="sm"
+							onclick={() => announceDownload(`Switch ${build.label}`)}
+							data-umami-event="download"
+							data-umami-event-label={`Switch ${build.label}`}
+						>
+							{#if build.os === 'windows'}
+								<span class="inline-flex size-4 [&_svg]:size-full [&_svg]:fill-current"
+									><WindowsIcon /></span
+								>
+							{:else}
+								<AppleIcon size={16} />
+							{/if}
+							{build.label}
+						</Button>
+					{/each}
+				</div>
+			</div>
+		{/if}
 	</div>
 
 	<a

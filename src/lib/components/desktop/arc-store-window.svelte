@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Window from './window.svelte';
+	import { Window } from '$lib/components/ui/window';
 	import SmartLink from '$lib/components/elements/smart-link.svelte';
 	import HomeIcon from '@lucide/svelte/icons/house';
 	import SearchIcon from '@lucide/svelte/icons/search';
@@ -80,7 +80,14 @@
 </script>
 
 <div bind:this={rootEl}>
-	<Window title="Arc Software" icon={arcPng}>
+	<Window
+		title="Arc Software"
+		class="aspect-auto bg-card"
+		contentClass="flex flex-col overflow-hidden p-0"
+	>
+		{#snippet icon()}
+			<enhanced:img src={arcPng} alt="" class="pointer-events-none" />
+		{/snippet}
 		<div class="hidden items-center gap-2 border-b border-border px-3 py-2 sm:flex">
 			<button
 				class="flex size-7 items-center justify-center rounded-md text-foreground/60 hover:bg-foreground/8"
@@ -116,8 +123,8 @@
 
 		<div class="h-80 overflow-hidden">
 			{#if activeTab === 'downloads'}
-				<div class="p-4">
-					<div class="mb-3 flex items-center justify-between">
+				<div class="flex flex-col gap-3 p-4">
+					<div class="flex items-center justify-between">
 						<span class="text-sm font-bold text-foreground">{m.arc_tab_downloads()}</span>
 						<button
 							class="rounded-md border border-border px-3 py-1 text-xs text-foreground/60 hover:bg-foreground/8"
@@ -133,8 +140,8 @@
 								<div class="flex size-10 shrink-0 items-center justify-center rounded-xl">
 									<enhanced:img src={app.image} alt={app.name} sizes="32px" class="size-8" />
 								</div>
-								<div class="min-w-0 flex-1">
-									<div class="mb-1 flex items-center justify-between">
+								<div class="flex min-w-0 flex-1 flex-col gap-1">
+									<div class="flex items-center justify-between">
 										<span class="text-sm font-medium text-foreground">{app.name}</span>
 										<div class="flex items-center gap-2">
 											<span class="text-xs text-foreground/60">
@@ -162,8 +169,8 @@
 					</div>
 				</div>
 			{:else}
-				<div class="p-4">
-					<p class="mb-3 text-xs text-foreground/60">{m.arc_installed_apps()}</p>
+				<div class="flex flex-col gap-3 p-4">
+					<p class="text-xs text-foreground/60">{m.arc_installed_apps()}</p>
 					<div class="flex flex-col gap-1">
 						{#each browseApps as app (app.appstreamId)}
 							<SmartLink

@@ -1,76 +1,70 @@
 <script lang="ts">
 	import { cn } from '$lib/utils.js';
 
+	type ControlType = 'minimize' | 'maximize' | 'close';
+
 	let {
 		type,
-		hovered = false,
-		class: className = '',
-		onmouseenter,
-		onmouseleave
+		hovered = $bindable(),
+		class: className = ''
 	}: {
-		type: 'minimize' | 'maximize' | 'close';
-		/** Forces the hover look, so linked controls can light up together */
-		hovered?: boolean;
+		type: ControlType;
+		hovered?: ControlType;
 		class?: string;
-		onmouseenter?: () => void;
-		onmouseleave?: () => void;
 	} = $props();
 
-	let hovering = $state(false);
-	const active = $derived(hovered || hovering);
+	const control =
+		'flex size-4.5 items-center justify-center rounded-[3px] border border-transparent text-text-primary transition-colors duration-150 ease-in-out';
+	const neutralControl = cn(
+		control,
+		'group-data-hovered/control:border-text-primary/8 group-data-hovered/control:bg-text-primary/10 group-active/control:border-transparent! group-active/control:bg-text-primary/22! dark:group-data-hovered/control:border-text-primary/15 dark:group-data-hovered/control:bg-text-primary/20 dark:group-active/control:border-transparent! dark:group-active/control:bg-text-primary/10!'
+	);
+	const closeControl = cn(
+		control,
+		'group-data-hovered/control:border-destructive group-data-hovered/control:bg-destructive/70 group-data-hovered/control:text-destructive-foreground group-active/control:border-transparent! group-active/control:bg-destructive/60!'
+	);
 </script>
 
 <button
 	type="button"
-	data-active={active || undefined}
-	class={cn(
-		'group cursor-custom relative flex size-5 items-center justify-center text-[#505060] dark:text-[#D8D8DD]',
-		type === 'close'
-			? 'data-active:text-white'
-			: 'data-active:text-[#F1F1F3] dark:data-active:text-[#0C0C12]',
-		className
-	)}
-	onmouseenter={() => {
-		hovering = true;
-		onmouseenter?.();
-	}}
-	onmouseleave={() => {
-		hovering = false;
-		onmouseleave?.();
-	}}
+	class={cn('group/control flex cursor-default items-center justify-center', className)}
+	data-hovered={hovered === type || undefined}
+	onmouseenter={() => (hovered = type)}
+	onmouseleave={() => (hovered = undefined)}
 >
-	<svg
-		class="size-full"
-		viewBox="0 0 16 16"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="1.5"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-	>
-		<rect
-			x="0.5"
-			y="0.5"
-			width="15"
-			height="15"
-			rx="2.5"
-			stroke-width="1"
-			class={cn(
-				'hidden group-data-active:block',
-				type === 'close'
-					? 'fill-[#DE4F4F] stroke-[#DE4F4F] dark:fill-[#DE4F4F]/60'
-					: 'fill-[#606060] stroke-[#505050] dark:fill-[#F1F1F3]/60 dark:stroke-[#D8D8DD]'
-			)}
-		/>
-
+	<div class={type === 'close' ? closeControl : neutralControl}>
 		{#if type === 'minimize'}
-			<path d="M4 8H12" stroke-width="1.75" />
+			<svg
+				class="size-2.5"
+				viewBox="4 4 16 16"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+			>
+				<path d="M5 12H19" />
+			</svg>
 		{:else if type === 'maximize'}
-			<path
-				d="M5 4H11C11.5523 4 12 4.44772 12 5V11C12 11.5523 11.5523 12 11 12H5C4.44772 12 4 11.5523 4 11V5C4 4.44772 4.44772 4 5 4Z"
-			/>
+			<svg
+				class="size-2.5"
+				viewBox="2 2 20 20"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2.5"
+			>
+				<rect x="3.25" y="3.25" width="17.5" height="17.5" rx="2.5" />
+			</svg>
 		{:else}
-			<path d="M11.5 4.5L4.5 11.5M4.5 4.5L11.5 11.5" />
+			<svg
+				class="size-2.25"
+				viewBox="5 5 14 14"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+			>
+				<path d="M6 6L18 18M18 6L6 18" />
+			</svg>
 		{/if}
-	</svg>
+	</div>
 </button>

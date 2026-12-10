@@ -27,22 +27,22 @@
 	{#if event.image}
 		<img src={event.image} alt={event.title} class="h-40 w-full object-cover" />
 	{/if}
-	<div class="p-6">
+	<div class={cn('flex flex-col p-6', live ? 'gap-4' : 'gap-5')}>
 		{#if live}
-			<div class="mb-4 flex items-center gap-2 text-sm text-destructive">
+			<div class="flex items-center gap-2 text-sm text-destructive">
 				<RadioIcon size={16} />
 				<span class="font-semibold">{m.events_live_badge()}</span>
 			</div>
 		{/if}
-		<h3 class="mb-3 text-lg font-semibold">{event.title}</h3>
-		<EventMeta {event} inPerson={!live} />
+		<div class="flex flex-col gap-3">
+			<h3 class="text-lg font-semibold">{event.title}</h3>
+			<EventMeta {event} inPerson={!live} />
+		</div>
 		{#if event.href}
-			<div class={live ? 'mt-4' : 'mt-5'}>
-				<Button href={event.href} size="sm">
-					{live ? m.events_join() : m.learn_more()}
-					<ExternalLinkIcon size={14} class="ml-1.5" />
-				</Button>
-			</div>
+			<Button href={event.href} size="sm" class="self-start">
+				{live ? m.events_join() : m.learn_more()}
+				<ExternalLinkIcon size={14} class="ml-1.5" />
+			</Button>
 		{/if}
 	</div>
 </div>

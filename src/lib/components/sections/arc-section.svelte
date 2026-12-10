@@ -20,15 +20,14 @@
 {/snippet}
 
 <SplitSection
-	class="mt-0 py-24 md:py-36"
+	class="py-24 md:py-36"
 	splitClass="gap-12 md:gap-16"
-	eyebrow="Arc Software"
 	title={[`${m.arc_header1()}.`, `${m.arc_header2()}.`]}
 	body={m.arc_description()}
 	actions={learnMore ? learnMoreAction : undefined}
 >
 	{#if isLinux}
-		<Note class="mt-4 text-primary">{m.arc_linux()}</Note>
+		<Note class="text-primary">{m.arc_linux()}</Note>
 	{/if}
 
 	{#snippet aside()}

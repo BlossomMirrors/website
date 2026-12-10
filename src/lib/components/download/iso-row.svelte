@@ -15,7 +15,7 @@
 <script lang="ts">
 	import { Button } from '$lib/components/ui/button/index.js';
 	import DownloadIcon from '$lib/components/icons/animated/download.svelte';
-	import Badge from '$lib/components/elements/badge.svelte';
+	import { Badge } from '$lib/components/ui/badge';
 	import * as m from '$lib/paraglide/messages';
 	import Checksum from './checksum.svelte';
 	import { isoUrl, type DesktopOS } from './isos';
@@ -40,19 +40,19 @@
 	}
 </script>
 
-<div class="px-6 py-4 {iso.recommended ? 'bg-primary/3' : ''}">
+<div class="flex flex-col gap-2 px-6 py-4 {iso.recommended ? 'bg-primary/3' : ''}">
 	<div class="flex items-center gap-4">
-		<div class="min-w-0 flex-1">
+		<div class="flex min-w-0 flex-1 flex-col gap-1">
 			<div class="flex flex-wrap items-center gap-2">
 				<span class="text-sm font-medium">{iso.name}</span>
 				<span class="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{iso.gpu}</span>
 				{#if iso.recommended}
-					<Badge>{m.recommended()}</Badge>
+					<Badge variant="primary">{m.recommended()}</Badge>
 				{:else if iso.matchesGpu}
-					<Badge tone="muted">{m.iso_matches_gpu()}</Badge>
+					<Badge variant="secondary">{m.iso_matches_gpu()}</Badge>
 				{/if}
 			</div>
-			<p class="mt-1 text-xs leading-relaxed text-muted-foreground">{iso.description}</p>
+			<p class="text-xs leading-relaxed text-muted-foreground">{iso.description}</p>
 		</div>
 		{#if loading}
 			<div class="loading-glare h-8 w-28 shrink-0 rounded-lg bg-muted"></div>
@@ -77,8 +77,8 @@
 		{/if}
 	</div>
 	{#if loading}
-		<div class="loading-glare mt-2 h-4 w-16 rounded bg-muted"></div>
+		<div class="loading-glare h-4 w-16 rounded bg-muted"></div>
 	{:else if iso.data}
-		<Checksum data={iso.data} {os} class="mt-2" />
+		<Checksum data={iso.data} {os} />
 	{/if}
 </div>

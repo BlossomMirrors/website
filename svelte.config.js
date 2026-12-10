@@ -7,9 +7,17 @@ const config = {
 	// Consult https://svelte.dev/docs/kit/integrations
 	// for more information about preprocessors
 	preprocess: [vitePreprocess(), mdsvex({ extensions: ['.svx', '.md'] })],
+	compilerOptions: {
+		experimental: {
+			async: true
+		}
+	},
 	kit: {
 		adapter: adapter(),
-		paths: { relative: false }
+		paths: { relative: false },
+		experimental: {
+			remoteFunctions: true
+		}
 	},
 	alias: { '@/*': './src/lib/*' },
 	extensions: ['.svelte', '.svx', '.md']

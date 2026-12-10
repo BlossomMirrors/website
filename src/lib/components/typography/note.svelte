@@ -9,6 +9,6 @@
 	}: { size?: 'sm' | 'xs'; class?: string; children: Snippet } = $props();
 </script>
 
-<p class={cn(size === 'sm' ? 'text-sm' : 'text-xs', 'text-muted-foreground', className)}>
+<p class={cn(size === 'sm' ? 'text-sm' : 'text-xs', 'font-mono text-muted-foreground', className)}>
 	{@render children()}
 </p>

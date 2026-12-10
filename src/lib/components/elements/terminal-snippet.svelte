@@ -9,12 +9,14 @@
 	}: { comment?: string; command: string; result?: string; class?: string } = $props();
 </script>
 
-<div class={cn('rounded-xl bg-muted/50 p-4 font-mono text-sm', className)}>
-	{#if comment}
-		<p class="text-muted-foreground">{comment}</p>
-	{/if}
-	<p class="mt-1 line-through opacity-50">{command}</p>
+<div class={cn('flex flex-col gap-3 rounded-xl bg-muted/50 p-4 font-mono text-sm', className)}>
+	<div class="flex flex-col gap-1">
+		{#if comment}
+			<p class="text-muted-foreground">{comment}</p>
+		{/if}
+		<p class="line-through opacity-50">{command}</p>
+	</div>
 	{#if result}
-		<p class="mt-3 text-primary">&#10003; {result}</p>
+		<p class="text-primary">&#10003; {result}</p>
 	{/if}
 </div>

@@ -5,31 +5,31 @@
 	import Hero from './hero.svelte';
 	import Design from './design.svelte';
 	import Crt from './crt.svelte';
-	import Foundation from './foundation.svelte';
 	import Gaming from './gaming.svelte';
 
-	import Business from './business.svelte';
 	import Sovereignty from './sovereignty.svelte';
-	import LessMore from './less-more.svelte';
 	import DownloadCta from './download-cta.svelte';
+	import Faq from './faq.svelte';
 	import GameCopyright from './game-copyright.svelte';
 	import NewsletterToast from './newsletter-toast.svelte';
+
+	let { data } = $props();
 </script>
 
 <PageMeta title="BlossomOS" />
 
-<Hero />
-<ArcSection />
-<Design />
-<Crt />
-<Foundation />
-<Gaming />
+<div class="flex flex-col gap-16">
+	<Hero os={data.os} />
+	<ArcSection />
+	<Design />
+	<Crt />
+	<Sovereignty />
+	<Gaming />
 
-<Business />
-<Sovereignty />
-<LessMore />
-<CommunitySection />
-<DownloadCta />
-<GameCopyright />
+	<CommunitySection />
+	<DownloadCta />
+	<Faq />
+	<GameCopyright />
+</div>
 
 <NewsletterToast />

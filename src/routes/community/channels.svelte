@@ -56,6 +56,6 @@
 	];
 </script>
 
-<Section eyebrow={m.community_channels_subheader()} title={m.community_channels_h2()}>
+<Section title={m.community_channels_h2()}>
 	<FeatureGrid items={channels} size="lg" />
 </Section>

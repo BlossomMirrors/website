@@ -1,9 +1,10 @@
 <script lang="ts">
-	import CopyIcon from '@lucide/svelte/icons/copy';
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import * as m from '$lib/paraglide/messages';
-	import { UseClipboard } from '$lib/hooks/use-clipboard.svelte';
+	import * as Collapsible from '$lib/components/ui/collapsible';
+	import * as Tabs from '$lib/components/ui/tabs';
+	import { CopyText } from '$lib/components/ui/copy-text';
+	import { CodeBlock } from '$lib/components/ui/code-block';
 	import { cn } from '$lib/utils';
 	import type { DesktopOS, IsoData } from './isos';
 
@@ -44,88 +45,56 @@
 
 	// svelte-ignore state_referenced_locally
 	let selected = $state<Tab>(defaultTab[os]);
-	const active = $derived(platforms.find((p) => p.id === selected) ?? platforms[0]);
 	const resultHint = $derived(
 		selected === 'windows' ? m.downloads_verify_result_windows() : m.downloads_verify_result_unix()
 	);
-
-	const hashClipboard = new UseClipboard({ delay: 1500 });
-	const commandClipboard = new UseClipboard({ delay: 1500 });
 </script>
 
-<details class={cn('group text-xs', className)}>
-	<summary
-		class="flex cursor-pointer list-none items-center gap-1.5 text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden"
+<Collapsible.Root class={cn('flex flex-col gap-3 text-xs', className)}>
+	<Collapsible.Trigger
+		class="flex cursor-pointer items-center gap-1.5 text-muted-foreground hover:text-foreground"
 	>
 		<ShieldCheckIcon class="size-3.5" />
 		{m.downloads_verify_summary()}
-	</summary>
+	</Collapsible.Trigger>
 
-	<div class="mt-3 flex flex-col gap-3 rounded-xl border border-border bg-muted/30 p-3">
-		<div>
-			<p class="mb-1 font-medium text-foreground">SHA256</p>
-			<button
-				type="button"
-				class="group/hash flex w-full cursor-pointer items-start gap-2 text-left font-mono break-all text-muted-foreground hover:text-foreground"
-				onclick={() => hashClipboard.copy(data.sha256)}
-				aria-label={m.downloads_verify_copy_hash()}
-			>
-				<span class="flex-1">{data.sha256}</span>
-				{#if hashClipboard.copied}
-					<CheckIcon class="mt-0.5 size-3.5 shrink-0 text-primary" />
-				{:else}
-					<CopyIcon class="mt-0.5 size-3.5 shrink-0 opacity-60 group-hover/hash:opacity-100" />
-				{/if}
-			</button>
-		</div>
-
-		<div>
-			<div class="mb-2 flex flex-wrap gap-1" role="tablist">
-				{#each platforms as platform (platform.id)}
-					<button
-						type="button"
-						role="tab"
-						aria-selected={selected === platform.id}
-						class={cn(
-							'cursor-pointer rounded-md px-2 py-1 transition-colors',
-							selected === platform.id
-								? 'bg-background text-foreground shadow-xs'
-								: 'text-muted-foreground hover:text-foreground'
-						)}
-						onclick={() => (selected = platform.id)}
-					>
-						{platform.label}
-					</button>
-				{/each}
-			</div>
-			{#if active.command}
-				{@const command = active.command}
-				<p class="mb-2 text-muted-foreground">{m.downloads_verify_intro()}</p>
-				<div class="flex items-start gap-2 rounded-lg bg-background p-2.5 font-mono">
-					<code class="flex-1 break-all">{command}</code>
-					<button
-						type="button"
-						class="cursor-pointer text-muted-foreground hover:text-foreground"
-						onclick={() => commandClipboard.copy(command)}
-						aria-label={m.downloads_verify_copy_command()}
-					>
-						{#if commandClipboard.copied}
-							<CheckIcon class="size-3.5 text-primary" />
-						{:else}
-							<CopyIcon class="size-3.5" />
-						{/if}
-					</button>
-				</div>
-				<p class="mt-2 text-muted-foreground">{resultHint}</p>
-			{:else}
-				<ol
-					class="flex list-decimal flex-col gap-1.5 pl-4 text-muted-foreground marker:text-foreground"
+	<Collapsible.Content>
+		<div class="flex flex-col gap-3 rounded-xl border border-border p-3">
+			<div class="flex flex-col items-start gap-1">
+				<p class="font-medium text-foreground">SHA256</p>
+				<CopyText label={m.downloads_verify_copy_hash()} copiedLabel={m.copied()} class="break-all"
+					>{data.sha256}</CopyText
 				>
-					<li>{m.downloads_verify_step_copy()}</li>
-					<li>{m.downloads_verify_step_properties()}</li>
-					<li>{m.downloads_verify_step_checksums()}</li>
-				</ol>
-			{/if}
+			</div>
+
+			<Tabs.Root bind:value={selected}>
+				<Tabs.List class="max-w-full overflow-x-auto">
+					{#each platforms as platform (platform.id)}
+						<Tabs.Trigger value={platform.id}>{platform.label}</Tabs.Trigger>
+					{/each}
+				</Tabs.List>
+				{#each platforms as platform (platform.id)}
+					<Tabs.Content value={platform.id} class="flex flex-col gap-2">
+						{#if platform.command}
+							<p class="text-muted-foreground">{m.downloads_verify_intro()}</p>
+							<CodeBlock
+								code={platform.command}
+								lang={platform.id === 'windows' ? undefined : 'bash'}
+								copyLabel={m.downloads_verify_copy_command()}
+							/>
+							<p class="text-muted-foreground">{resultHint}</p>
+						{:else}
+							<ol
+								class="flex list-decimal flex-col gap-1.5 pl-4 text-muted-foreground marker:text-foreground"
+							>
+								<li>{m.downloads_verify_step_copy()}</li>
+								<li>{m.downloads_verify_step_properties()}</li>
+								<li>{m.downloads_verify_step_checksums()}</li>
+							</ol>
+						{/if}
+					</Tabs.Content>
+				{/each}
+			</Tabs.Root>
 		</div>
-	</div>
-</details>
+	</Collapsible.Content>
+</Collapsible.Root>

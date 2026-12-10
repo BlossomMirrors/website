@@ -6,9 +6,8 @@
 
 <SplitSection
 	size="md"
-	eyebrow={m.about_mission_subheader()}
 	title={[m.about_mission_h2_1(), m.about_mission_h2_2()]}
-	body={[m.about_mission_body1(), m.about_mission_body2()]}
+	body={[m.about_mission_body1(), m.about_mission_body2(), m.about_mission_body3()]}
 >
 	{#snippet aside()}
 		<StatsSection />

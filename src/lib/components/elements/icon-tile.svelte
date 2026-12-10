@@ -25,11 +25,11 @@
 	} = $props();
 
 	const sizes: Record<IconTileSize, { box: string; icon: number }> = {
-		xs: { box: 'size-8 rounded-lg', icon: 16 },
-		sm: { box: 'size-9 rounded-xl', icon: 18 },
-		md: { box: 'size-10 rounded-xl', icon: 20 },
-		lg: { box: 'size-12 rounded-2xl', icon: 24 },
-		xl: { box: 'size-16 rounded-2xl', icon: 32 }
+		xs: { box: 'size-8 rounded-md', icon: 16 },
+		sm: { box: 'size-9 rounded-md', icon: 18 },
+		md: { box: 'size-10 rounded-md', icon: 20 },
+		lg: { box: 'size-12 rounded-md', icon: 24 },
+		xl: { box: 'size-16 rounded-lg', icon: 32 }
 	};
 
 	const tones: Record<IconTileTone, string> = {

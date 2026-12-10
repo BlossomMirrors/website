@@ -9,3 +9,5 @@ Blossom Labs is an open source project building a desktop platform for digital i
 - Open source: every line of code is public.
 - Community driven: development happens in the open with contributors and users.
 - Built to last: stability and longevity, no foreign vendor lock-in.
+- Team: Yannik Ain designs and builds the interfaces, Leonie Ain builds the servers and runs the infrastructure. After more than a year of development the BlossomOS alpha is out; the release follows in Q1 2027.
+- Around 600 million PCs and Macs are thrown away every year (IDC, Canalys, US PIRG). BlossomOS updates have no expiry date, so no computer gets dropped because the system stops supporting it.

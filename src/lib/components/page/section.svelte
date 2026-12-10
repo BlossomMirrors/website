@@ -6,8 +6,6 @@
 	import type { IconComponent } from '$lib/components/elements/icon-tile.svelte';
 
 	let {
-		eyebrow,
-		eyebrowClass,
 		title,
 		body,
 		footnote,
@@ -19,8 +17,6 @@
 		actions,
 		children
 	}: {
-		eyebrow?: string;
-		eyebrowClass?: string;
 		title?: HeadingText;
 		body?: string | string[];
 		footnote?: string;
@@ -33,29 +29,12 @@
 		children?: Snippet;
 	} = $props();
 
-	const hasHeader = $derived(Boolean(eyebrow || title || heading));
+	const hasHeader = $derived(Boolean(title || heading));
 </script>
 
-<section class={cn('mt-24', className)}>
+<section class={cn(hasHeader && 'flex flex-col gap-12', className)}>
 	{#if hasHeader}
-		<SectionHeader
-			{eyebrow}
-			{eyebrowClass}
-			{title}
-			{body}
-			{footnote}
-			{icon}
-			{size}
-			{align}
-			{heading}
-			{actions}
-		/>
-		{#if children}
-			<div class="mt-12">
-				{@render children()}
-			</div>
-		{/if}
-	{:else}
-		{@render children?.()}
+		<SectionHeader {title} {body} {footnote} {icon} {size} {align} {heading} {actions} />
 	{/if}
+	{@render children?.()}
 </section>

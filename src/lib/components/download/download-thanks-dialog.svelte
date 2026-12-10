@@ -9,9 +9,9 @@
 </script>
 
 <Dialog.Root bind:open>
-	<Dialog.Content class="gap-0 overflow-hidden p-0 sm:max-w-md" hideClose={false}>
+	<Dialog.Content class="gap-0 overflow-hidden p-0 sm:max-w-md">
 		<div
-			class="relative overflow-hidden bg-linear-to-br from-primary/15 via-primary/5 to-transparent px-8 pt-8 pb-6"
+			class="relative overflow-hidden bg-linear-to-br from-primary/15 via-primary/5 to-transparent px-8 pt-12 pb-6"
 		>
 			<div
 				class="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-primary/15 blur-2xl"
@@ -20,7 +20,7 @@
 				class="pointer-events-none absolute bottom-0 left-1/3 size-20 rounded-full bg-primary/10 blur-xl"
 			></div>
 			<div class="relative">
-				<h2 class="mt-4 font-serif text-3xl leading-tight">{m.download_dialog_title()}</h2>
+				<h2 class="font-serif text-3xl leading-tight">{m.download_dialog_title()}</h2>
 			</div>
 		</div>
 
@@ -49,8 +49,8 @@
 			</a>
 		</div>
 
-		<div class="px-6 pt-4 pb-6">
-			<p class="mb-2 text-xs font-medium text-muted-foreground">{m.newsletter_label()}</p>
+		<div class="flex flex-col gap-2 px-6 pt-4 pb-6">
+			<p class="text-xs font-medium text-muted-foreground">{m.newsletter_label()}</p>
 			<NewsletterForm />
 		</div>
 	</Dialog.Content>

@@ -10,7 +10,6 @@
 <SplitSection
 	reverse
 	size="md"
-	eyebrow={m.arc_winapps_subheader()}
 	title={[m.arc_winapps_h2_1(), m.arc_winapps_h2_2()]}
 	body={[m.arc_winapps_body1(), m.arc_winapps_body2()]}
 >

@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+	import { cn } from '$lib/utils';
 	import Pill from './pill.svelte';
 
 	let {
@@ -27,9 +28,9 @@
 	} = $props();
 </script>
 
-<div class={className}>
+<div class={cn('flex flex-col gap-5', className)}>
 	{#if label}
-		<p class="mb-5 text-sm font-medium text-muted-foreground">{label}</p>
+		<p class="text-sm font-medium text-muted-foreground">{label}</p>
 	{/if}
 	<div class="flex flex-wrap gap-3">
 		{#each items as item, i (item.label)}

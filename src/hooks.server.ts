@@ -10,7 +10,7 @@ const MARKDOWN_ROUTES: Record<string, string> = {
 	'/arc': 'arc.md',
 
 	'/hub': 'hub.md',
-	'/switch': 'switch.md'
+	'/pro': 'pro.md'
 };
 
 const handleMarkdownNegotiation: Handle = ({ event, resolve }) => {

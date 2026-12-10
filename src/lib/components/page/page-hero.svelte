@@ -6,7 +6,6 @@
 	import type { IconComponent } from '$lib/components/elements/icon-tile.svelte';
 
 	let {
-		eyebrow,
 		title,
 		subtitle,
 		icon,
@@ -14,7 +13,6 @@
 		actions,
 		children
 	}: {
-		eyebrow?: string;
 		title: HeadingText;
 		subtitle?: string;
 		icon?: IconComponent;
@@ -28,7 +26,6 @@
 	level={1}
 	size="xl"
 	align="center"
-	{eyebrow}
 	{title}
 	{icon}
 	body={subtitle}

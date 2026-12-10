@@ -5,7 +5,6 @@
 		icon?: IconComponent;
 		title: string;
 		body: string;
-		eyebrow?: string;
 		badge?: string;
 		href?: string;
 		cta?: string;
@@ -19,14 +18,12 @@
 	import { cn } from '$lib/utils';
 	import Card from './card.svelte';
 	import IconTile from '$lib/components/elements/icon-tile.svelte';
-	import Badge from '$lib/components/elements/badge.svelte';
-	import Eyebrow from '$lib/components/typography/eyebrow.svelte';
+	import { Badge } from '$lib/components/ui/badge';
 
 	let {
 		icon,
 		title,
 		body,
-		eyebrow,
 		badge,
 		href,
 		cta,
@@ -42,25 +39,25 @@
 	};
 </script>
 
-<Card {href} {reveal} class={cn('flex h-full flex-col', paddings[size], className)}>
-	{#if icon}
-		<IconTile {icon} size={size === 'sm' ? 'sm' : 'md'} class={size === 'sm' ? 'mb-4' : 'mb-5'} />
-	{/if}
-	<div class="flex-1">
-		{#if eyebrow}
-			<Eyebrow class="mb-1">{eyebrow}</Eyebrow>
+<Card {href} {reveal} class={cn('flex h-full flex-col gap-6', paddings[size], className)}>
+	<div class={cn('flex flex-1 flex-col', size === 'sm' ? 'gap-4' : 'gap-5')}>
+		{#if icon}
+			<IconTile {icon} size={size === 'sm' ? 'sm' : 'md'} />
 		{/if}
-		<div class="flex items-center gap-2">
-			<h3 class="font-semibold">{title}</h3>
-			{#if badge}
-				<Badge tone="muted" class="text-[10px] font-semibold tracking-wide uppercase">{badge}</Badge
-				>
-			{/if}
+		<div class="flex flex-col gap-2">
+			<div class="flex items-center gap-2">
+				<h3 class="font-semibold">{title}</h3>
+				{#if badge}
+					<Badge variant="secondary" class="text-[10px] font-semibold tracking-wide uppercase"
+						>{badge}</Badge
+					>
+				{/if}
+			</div>
+			<p class="text-sm leading-relaxed text-muted-foreground">{body}</p>
 		</div>
-		<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
 	</div>
 	{#if href}
-		<div class="mt-6 flex items-center gap-1 text-sm font-medium text-primary">
+		<div class="flex items-center gap-1 text-sm font-medium text-primary">
 			{cta}
 			<ArrowRightIcon size={14} class="transition-transform group-hover:translate-x-1" />
 		</div>

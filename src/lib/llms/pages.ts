@@ -7,7 +7,7 @@ export const PAGES: { path: string; title: string }[] = [
 	{ path: '/arc', title: 'Arc' },
 
 	{ path: '/hub', title: 'Blossom Hub' },
-	{ path: '/switch', title: 'BlossomOS Switch' },
+	{ path: '/pro', title: 'BlossomOS Pro' },
 	{ path: '/downloads', title: 'Downloads' },
 	{ path: '/screenshots', title: 'Screenshots' },
 	{ path: '/events', title: 'Events' },

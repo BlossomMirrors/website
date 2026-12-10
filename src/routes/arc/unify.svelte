@@ -17,7 +17,7 @@
 
 	const features = [
 		{ icon: LayersIcon, title: m.arc_unify_feature1_title(), body: m.arc_unify_feature1_body() },
-		{ icon: ZapIcon, title: m.arc_header2(), body: m.arc_unify_feature2_body() },
+		{ icon: ZapIcon, title: m.arc_unify_feature2_title(), body: m.arc_unify_feature2_body() },
 		{
 			icon: ShieldCheckIcon,
 			title: m.arc_unify_feature3_title(),
@@ -26,22 +26,16 @@
 	];
 </script>
 
-<SplitSection
-	size="md"
-	eyebrow={m.arc_unify_subheader()}
-	title={[m.arc_unify_h2_1(), m.arc_unify_h2_2()]}
-	body={m.arc_unify_body()}
->
-	<IconList items={features} delay={100} class="mt-8" />
+<SplitSection size="md" title={[m.arc_unify_h2_1(), m.arc_unify_h2_2()]} body={m.arc_unify_body()}>
+	<IconList items={features} delay={100} />
 
 	{#snippet aside()}
-		<Card class="p-8">
+		<Card class="gap-6 p-8">
 			<ChipList items={formats} label={m.arc_unify_formats_label()} pillClass="bg-background" />
 			<TerminalSnippet
 				comment={m.arc_unify_terminal_comment()}
 				command="sudo apt install libsomething-dev && chmod +x App.AppImage && ./App.AppImage"
 				result={m.arc_unify_terminal_cta()}
-				class="mt-6"
 			/>
 		</Card>
 	{/snippet}

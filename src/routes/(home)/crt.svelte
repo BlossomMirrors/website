@@ -1,23 +1,18 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
-	import { Recycle } from '@lucide/svelte';
-	import SplitSection from '$lib/components/page/split-section.svelte';
-	import CrtMonitor from '$lib/components/media/crt-monitor.svelte';
+	import { MonitorHero } from '$lib/components/ui/monitor-hero';
+	import rays from '$lib/assets/blossom/rays.webp';
+	import raysDark from '$lib/assets/blossom/rays-dark.webp';
 </script>
 
-<SplitSection
-	eyebrow={m.crt_subheader()}
-	eyebrowClass="text-green-500"
-	body={m.crt_description()}
-	class="my-16 py-10 md:my-32 md:py-16"
->
-	{#snippet heading()}
-		{m.crt_header1()}
-		{m.crt_header2()}
-		<Recycle color="oklch(72.3% 0.219 149.579)" class="mb-2 inline animate-spin" />
-	{/snippet}
-
-	{#snippet aside()}
-		<CrtMonitor />
-	{/snippet}
-</SplitSection>
+<section class="py-10 md:py-16">
+	<MonitorHero wallpaper={rays} darkWallpaper={raysDark} class="mx-[calc(50%-50vw)] w-auto">
+		<span>{m.crt_header1()}</span>
+		<span>{m.crt_header2()}</span>
+		<p
+			class="mt-[5cqw] font-sans text-base leading-relaxed font-normal text-pretty normal-case @3xl/monitor-hero:mt-[1.5cqw] @3xl/monitor-hero:max-w-[56cqw] @3xl/monitor-hero:text-[max(1rem,1.4cqw)]"
+		>
+			{m.crt_description()}
+		</p>
+	</MonitorHero>
+</section>

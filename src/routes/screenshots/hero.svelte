@@ -3,8 +3,4 @@
 	import PageHero from '$lib/components/page/page-hero.svelte';
 </script>
 
-<PageHero
-	eyebrow={m.screenshots_nav()}
-	title={m.screenshots_h1()}
-	subtitle={m.screenshots_subtitle()}
-/>
+<PageHero title={m.screenshots_h1()} subtitle={m.screenshots_subtitle()} />

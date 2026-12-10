@@ -1,26 +1,42 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
-	import steamPng from '$lib/assets/taskbar/steam.png?enhanced';
-	import ChipList from '$lib/components/elements/chip-list.svelte';
+	import { reveal } from '$lib/actions/reveal';
+	import { AppIcon } from '$lib/components/ui/app-icon';
+	import { arcApi } from '$lib/components/ui/arc-app';
+	import { Badge } from '$lib/components/ui/badge';
 	import AmbientVideo from '$lib/components/media/ambient-video.svelte';
 	import SplitSection from '$lib/components/page/split-section.svelte';
 
-	const highlights = [
-		{ label: m.gaming_steam(), img: steamPng },
-		{ label: m.gaming_proton() },
-		{ label: m.gaming_native() },
-		{ label: m.gaming_performance() }
+	const launchers = [
+		{ id: 'com.valvesoftware.Steam', name: 'Steam' },
+		{ id: 'com.epicgames.launcher', name: 'Epic Games' },
+		{ id: 'com.mojang.Minecraft', name: 'Minecraft' },
+		{ id: 'lutris:battlenet-standard', name: 'Battle.net' },
+		{ id: 'lutris:ubisoft-connect-latest', name: 'Ubisoft Connect' },
+		{ id: 'lutris:ea-app-standard', name: 'EA app' },
+		{ id: 'io.itch.itch', name: 'itch.io' },
+		{ id: 'net.lutris.Lutris', name: 'Lutris' }
 	];
 </script>
 
 <SplitSection
-	eyebrow={m.gaming_subheader()}
 	title={[m.gaming_header1(), m.gaming_header2()]}
 	body={m.gaming_description()}
-	class="my-16 py-10 md:py-16"
+	class="py-10 md:py-16"
 	splitClass="md:gap-16"
 >
-	<ChipList items={highlights} reveal delay={100} stagger={60} class="mt-8" />
+	<div class="flex flex-wrap gap-2" use:reveal={100}>
+		{#each launchers as launcher (launcher.id)}
+			<Badge variant="secondary">
+				<AppIcon
+					src="{arcApi}/{encodeURIComponent(launcher.id)}/icon"
+					data-icon="inline-start"
+					class="size-4"
+				/>
+				{launcher.name}
+			</Badge>
+		{/each}
+	</div>
 
 	{#snippet aside()}
 		<AmbientVideo src="/gaming.webm" />

@@ -7,7 +7,7 @@
 	import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
 	import * as m from '$lib/paraglide/messages';
 	import Section from '$lib/components/page/section.svelte';
-	import FeatureGrid from '$lib/components/cards/feature-grid.svelte';
+	import FeatureList from '$lib/components/cards/feature-list.svelte';
 	import type { Feature } from '$lib/components/cards/feature-card.svelte';
 
 	const values: Feature[] = [
@@ -28,6 +28,6 @@
 	];
 </script>
 
-<Section eyebrow={m.about_values_subheader()} title={m.about_values_header()}>
-	<FeatureGrid items={values} cols={3} gap="lg" />
+<Section title={m.about_values_header()}>
+	<FeatureList items={values} />
 </Section>

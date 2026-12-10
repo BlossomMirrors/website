@@ -5,7 +5,7 @@
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
 	import * as m from '$lib/paraglide/messages';
 	import Section from '$lib/components/page/section.svelte';
-	import FeatureGrid from '$lib/components/cards/feature-grid.svelte';
+	import FeatureList from '$lib/components/cards/feature-list.svelte';
 	import type { Feature } from '$lib/components/cards/feature-card.svelte';
 
 	const involved: Feature[] = [
@@ -24,6 +24,6 @@
 	];
 </script>
 
-<Section eyebrow={m.community_involved_subheader()} title={m.community_involved_h2()}>
-	<FeatureGrid items={involved} size="lg" />
+<Section title={m.community_involved_h2()}>
+	<FeatureList items={involved} cols={2} />
 </Section>
