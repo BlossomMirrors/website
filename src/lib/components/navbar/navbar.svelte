@@ -101,7 +101,7 @@
 				items: [
 					{ label: labels.design, href: "https://ui.blossom.computer", icon: IconPalette },
 					{ label: "Git", href: "https://dev.blossomos.org/Blossom", icon: IconGitBranch },
-					{ label: "Arc Forge", href: "https://forge.blossomos.org", icon: IconHammer },
+					{ label: "Arc Forge", href: "https://forge.arcstore.net", icon: IconHammer },
 					{
 						label: labels.screenshots,
 						href: "/screenshots",

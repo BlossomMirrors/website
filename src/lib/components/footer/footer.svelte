@@ -80,7 +80,7 @@
 					{ label: "Discord", href: "https://discord.gg/dTqsBdxvNr" },
 					{ label: "Matrix", href: "https://matrix.to/#/#space:blossomos.org" },
 					{ label: "Git", href: "https://dev.blossomos.org/Blossom" },
-					{ label: "Arc Forge", href: "https://forge.blossomos.org" },
+					{ label: "Arc Forge", href: "https://forge.arcstore.net" },
 				],
 			},
 			{
