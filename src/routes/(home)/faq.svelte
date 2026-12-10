@@ -1,9 +1,10 @@
 <script lang="ts">
 	import * as Accordion from '$lib/components/ui/accordion';
-	import Section from '$lib/components/page/section.svelte';
+	import Heading from '$lib/components/typography/heading.svelte';
 	import * as m from '$lib/paraglide/messages';
 
 	const items = [
+		{ q: m.faq_q9(), a: m.faq_a9() },
 		{ q: m.faq_q1(), a: m.faq_a1() },
 		{ q: m.faq_q2(), a: m.faq_a2() },
 		{ q: m.faq_q3(), a: m.faq_a3() },
@@ -15,8 +16,12 @@
 	];
 </script>
 
-<Section title={m.faq_title()} size="xl" class="py-10 md:py-16">
-	<Accordion.Root type="single" class="gap-2">
+<!-- Same 7/5 grid as the feature sections, flipped: the title holds the narrow column -->
+<section class="grid gap-10 md:grid-cols-12 md:gap-10">
+	<div class="md:col-span-4">
+		<Heading text={m.faq_title()} class="md:sticky md:top-28" />
+	</div>
+	<Accordion.Root type="single" class="gap-2 md:col-span-8">
 		{#each items as item, i (i)}
 			<Accordion.Item value="faq-{i}" class="rounded-lg bg-surface-high not-last:border-b-0">
 				<Accordion.Trigger
@@ -32,4 +37,4 @@
 			</Accordion.Item>
 		{/each}
 	</Accordion.Root>
-</Section>
+</section>

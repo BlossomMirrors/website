@@ -1,10 +1,13 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
 	import { Button } from '$lib/components/ui/button';
-	import { PixelTrail } from '$lib/components/ui/pixel-trail';
-	import CtaPanel from '$lib/components/panels/cta-panel.svelte';
+	import { DiscordCount } from '$lib/components/ui/discord-count';
+	import FeatureSection from '$lib/components/page/feature-section.svelte';
+	import Plate from '$lib/components/panels/plate.svelte';
 	import glyphLogo from '$lib/assets/marketing/glyph-logo.svg';
 	import leftPtr from '$lib/assets/cursors/left_ptr.svg';
+
+	let { class: className }: { class?: string } = $props();
 
 	const cursors = [-150, -30, 20, 75, 125, 170].map((angle) => ({
 		angle,
@@ -13,34 +16,36 @@
 	}));
 </script>
 
-<CtaPanel
-	discord
+{#snippet discordCount()}
+	<DiscordCount />
+{/snippet}
+
+{#snippet actions()}
+	<Button href="https://discord.gg/dTqsBdxvNr" variant="primary">{m.community_join()}</Button>
+	<Button href="https://dev.blossomos.org/Blossom">{m.contribute_cta()}</Button>
+{/snippet}
+
+<FeatureSection
 	title={[m.community_people1(), m.community_people2()]}
 	body={m.community_description()}
+	extra={discordCount}
+	{actions}
+	class={className}
 >
-	{#snippet actions()}
-		<Button href="https://discord.gg/dTqsBdxvNr" variant="primary">{m.community_join()}</Button>
-		<Button href="https://dev.blossomos.org/Blossom">{m.contribute_cta()}</Button>
-	{/snippet}
-
-	{#snippet poster()}
-		<PixelTrail
-			pixelClass="bg-marketing-secondary"
-			class="@container-size aspect-video rounded-marketing bg-marketing-primary text-sm text-marketing-secondary lg:aspect-auto lg:h-full lg:min-h-72"
-		>
-			<span class="absolute top-5 left-6">Blossom</span>
-			<span class="absolute top-5 right-6 font-mono">Discord · Matrix · Bluesky</span>
-			<img src={glyphLogo} alt="" class="absolute top-[55%] left-1/2 h-[54%] -translate-1/2" />
+	<Plate label="Blossom" tag="Discord · Matrix · Bluesky">
+		<!-- Cursors from everywhere gathering around the logo -->
+		<div class="@container-size absolute inset-0">
+			<img src={glyphLogo} alt="" class="absolute top-1/2 left-1/2 h-[46%] -translate-1/2" />
 			{#each cursors as { angle, x, y } (angle)}
 				<img
 					src={leftPtr}
 					alt=""
-					class="absolute size-[10cqh] -translate-1/2"
-					style:left="calc(50% + {x}cqh)"
-					style:top="calc(55% + {y}cqh)"
+					class="absolute size-[9cqh] -translate-1/2"
+					style:left="calc(50% + {x * 0.85}cqh)"
+					style:top="calc(50% + {y * 0.85}cqh)"
 					style:rotate="{angle - 64}deg"
 				/>
 			{/each}
-		</PixelTrail>
-	{/snippet}
-</CtaPanel>
+		</div>
+	</Plate>
+</FeatureSection>

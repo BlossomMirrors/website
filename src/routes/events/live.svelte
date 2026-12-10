@@ -12,8 +12,8 @@
 	<Section class="flex flex-col gap-8">
 		<LiveLabel />
 		<Grid cols={3}>
-			{#each live as event, i (event.id)}
-				<EventCard {event} live reveal={i * 70} />
+			{#each live as event (event.id)}
+				<EventCard {event} live />
 			{/each}
 		</Grid>
 	</Section>

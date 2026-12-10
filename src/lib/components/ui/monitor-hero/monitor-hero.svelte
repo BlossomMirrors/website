@@ -41,7 +41,7 @@
 	<PixelTrail
 		data-slot="monitor-hero-panel"
 		pixelClass="bg-marketing-secondary"
-		class="z-10 flex flex-col justify-between gap-[10cqw] rounded-marketing bg-marketing-primary p-[6cqw] font-display text-[11cqw] leading-none font-semibold text-marketing-secondary uppercase @3xl/monitor-hero:me-[22cqw] @3xl/monitor-hero:min-h-[37.5cqw] @3xl/monitor-hero:gap-[3cqw] @3xl/monitor-hero:p-[3cqw] @3xl/monitor-hero:pe-[12cqw] @3xl/monitor-hero:text-[7cqw] @3xl/monitor-hero:[clip-path:polygon(0_0,100%_0,calc(100%-10cqw)_100%,0_100%)]"
+		class="z-10 flex flex-col justify-between gap-[6cqw] bg-marketing-primary p-[6cqw] font-display text-[8cqw] leading-none font-semibold text-marketing-secondary uppercase @3xl/monitor-hero:me-[min(24cqw,22rem)] @3xl/monitor-hero:min-h-[min(24cqw,22rem)] @3xl/monitor-hero:gap-[2cqw] @3xl/monitor-hero:p-[min(2.5cqw,2.25rem)] @3xl/monitor-hero:pe-[min(9cqw,8.25rem)] @3xl/monitor-hero:text-[min(3.6cqw,3.25rem)] @3xl/monitor-hero:[clip-path:polygon(0_0,100%_0,calc(100%-min(6.5cqw,6rem))_100%,0_100%)]"
 	>
 		<div class="flex flex-col">
 			{@render children?.()}
@@ -49,7 +49,7 @@
 		<svg
 			viewBox="0 0 240 100"
 			fill="currentColor"
-			class="w-[84cqw] @3xl/monitor-hero:w-[20cqw]"
+			class="w-[50cqw] @3xl/monitor-hero:w-[min(12cqw,11rem)]"
 			aria-hidden="true"
 		>
 			{#each glyphs as { x, y, level } (`${x}-${y}`)}
@@ -88,7 +88,7 @@
 		class="@container-size pointer-events-none relative mt-4 aspect-[5/3] @3xl/monitor-hero:absolute @3xl/monitor-hero:inset-0 @3xl/monitor-hero:mt-0 @3xl/monitor-hero:aspect-auto"
 		aria-hidden="true"
 	>
-		<div class="absolute top-[5cqh] -right-[69cqh] w-[134cqh] origin-top-left scale-80 rotate-15">
+		<div class="absolute top-[5cqh] -right-[69cqh] w-[134cqh] origin-top-left scale-80 rotate-15 @3xl/monitor-hero:-top-[2cqh] @3xl/monitor-hero:-right-[40cqh] @3xl/monitor-hero:scale-110">
 			<div
 				class="absolute top-0 left-0 h-[57.75cqh] w-[77cqh] origin-top-left"
 				style:transform={screen}

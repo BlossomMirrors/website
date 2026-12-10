@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import SplitSection from '$lib/components/page/split-section.svelte';
+	import IconShoppingCart from '@tabler/icons-svelte/icons/shopping-cart';
+	import FeatureSection from '$lib/components/page/feature-section.svelte';
 	import AnimatedButton from '$lib/components/elements/animated-button.svelte';
-	import Note from '$lib/components/typography/note.svelte';
-	import ArcStoreWindow from '$lib/components/desktop/arc-store-window.svelte';
+	import * as Desktop from '$lib/components/desktop';
+	import { featuredApps, storeApps } from '$lib/components/desktop/arc-store-apps';
+	import arc from '$lib/assets/apps/arc.svg';
 	import * as m from '$lib/paraglide/messages';
 
 	let { learnMore = true }: { learnMore?: boolean } = $props();
@@ -15,22 +17,35 @@
 	});
 </script>
 
+{#snippet linuxNote()}
+	{#if isLinux}
+		<p class="flex items-start gap-2 text-sm text-muted-foreground">
+			<IconShoppingCart class="mt-0.5 size-4 shrink-0" />
+			{m.arc_linux()}
+		</p>
+	{/if}
+{/snippet}
+
 {#snippet learnMoreAction()}
 	<AnimatedButton href="/arc" variant="primary">{m.learn_more()}</AnimatedButton>
 {/snippet}
 
-<SplitSection
-	class="py-24 md:py-36"
-	splitClass="gap-12 md:gap-16"
+<FeatureSection
+	align="left"
 	title={[`${m.arc_header1()}.`, `${m.arc_header2()}.`]}
 	body={m.arc_description()}
+	extra={linuxNote}
 	actions={learnMore ? learnMoreAction : undefined}
 >
-	{#if isLinux}
-		<Note class="text-primary">{m.arc_linux()}</Note>
-	{/if}
-
-	{#snippet aside()}
-		<ArcStoreWindow {isLinux} />
-	{/snippet}
-</SplitSection>
+	<!-- Fixed 4:3 frame so the window lines up with the Design plate below -->
+	<div class="aspect-[4/3] drop-shadow-2xl">
+		<Desktop.ArcWindow
+			icon={arc}
+			heading={m.downloads_desktop_arc_heading()}
+			description={m.downloads_desktop_arc_description()}
+			featured={featuredApps}
+			apps={storeApps}
+			class="h-full"
+		/>
+	</div>
+</FeatureSection>

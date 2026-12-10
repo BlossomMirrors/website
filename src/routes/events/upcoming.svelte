@@ -12,8 +12,8 @@
 <Section title={m.events_upcoming_subheader()}>
 	{#if upcoming.length > 0}
 		<Grid cols={2} gap="lg">
-			{#each upcoming as event, i (event.id)}
-				<EventCard {event} reveal={i * 70} />
+			{#each upcoming as event (event.id)}
+				<EventCard {event} />
 			{/each}
 		</Grid>
 	{:else}

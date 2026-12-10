@@ -126,8 +126,8 @@
 					},
 				],
 			},
-			{ label: labels.blog, href: "https://blossom.computer/blog" },
-			{ label: labels.partner, href: "https://blossom.computer/partner" },
+			{ label: labels.blog, href: "/blog" },
+			{ label: labels.partner, href: "/partner" },
 			"separator",
 			{ label: labels.help, href: "https://help.blossomos.org", icon: IconHelpCircle },
 		];

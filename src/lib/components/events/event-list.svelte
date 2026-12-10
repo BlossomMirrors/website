@@ -6,12 +6,11 @@
 
 	let {
 		events,
-		reveal = 0,
 		class: className
-	}: { events: Event[]; reveal?: number | false; class?: string } = $props();
+	}: { events: Event[]; class?: string } = $props();
 </script>
 
-<Card {reveal} class={cn('divide-y divide-border p-0', className)}>
+<Card class={cn('divide-y divide-border p-0', className)}>
 	{#each events as event (event.id)}
 		<EventRow {event} />
 	{/each}

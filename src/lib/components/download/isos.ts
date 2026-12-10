@@ -11,7 +11,7 @@ export const INSTALL_GUIDE_URL = 'https://help.blossomos.org/help/user/install-g
 // The ISO metadata endpoint only returns a date-based version (e.g. "2026.08.05"), not a
 // human-readable codename, so this is hardcoded until the CDN JSON exposes one. Update this
 // when the next codenamed release ships.
-export const CODENAME = '0.3.5 Alpha';
+export const CODENAME = '0.3.6';
 export const CHANGELOG_URL = 'https://help.blossomos.org/latestchangelog';
 
 export type IsoData = { name: string; sha256: string };

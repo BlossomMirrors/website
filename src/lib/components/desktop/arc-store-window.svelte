@@ -75,7 +75,7 @@
 	});
 
 	function installUrl(id: string) {
-		return isLinux ? `appstream://${id}` : '/downloads';
+		return isLinux ? `appstream:${id}` : '/downloads';
 	}
 </script>
 

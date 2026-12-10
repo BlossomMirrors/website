@@ -26,11 +26,11 @@
 </script>
 
 {#if screenshots.length === 0}
-	<EmptyState icon={ImageOffIcon} text={m.screenshots_empty()} reveal={120} />
+	<EmptyState icon={ImageOffIcon} text={m.screenshots_empty()} />
 {:else}
 	<Grid cols={3}>
 		{#each screenshots as shot, i (shot.name)}
-			<ScreenshotThumb {shot} reveal={i * 60} onclick={() => (index = i)} />
+			<ScreenshotThumb {shot} onclick={() => (index = i)} />
 		{/each}
 	</Grid>
 {/if}

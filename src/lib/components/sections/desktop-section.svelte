@@ -1,10 +1,13 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import { cn } from '$lib/utils';
 	import * as m from '$lib/paraglide/messages';
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
+	import IconChevronRight from '@tabler/icons-svelte/icons/chevron-right';
 	import * as Desktop from '$lib/components/desktop';
 	import acrobat from '$lib/assets/apps/acrobat.webp';
-	import affinity from '$lib/assets/apps/affinity.webp';
+	import { featuredApps, storeApps } from '$lib/components/desktop/arc-store-apps';
 	import arc from '$lib/assets/apps/arc.svg';
 	import dolphin from '$lib/assets/apps/dolphin.svg';
 	import settings from '$lib/assets/apps/settings.svg';
@@ -42,29 +45,13 @@
 		{ id: 'com.mojang.Minecraft' }
 	];
 
-	const featuredApps = [
-		'com.blackmagic.Resolve',
-		{ id: 'lutris:affinity-studio', icon: affinity },
-		'com.authormore.penpotdesktop',
-		'io.github.CyberTimon.RapidRAW',
-		'fm.reaper.Reaper'
-	];
-
-	const storeApps = [
-		'org.mozilla.firefox',
-		'com.google.Chrome',
-		'org.videolan.VLC',
-		'org.telegram.desktop',
-		'org.kde.krita',
-		'org.inkscape.Inkscape',
-		'org.signal.Signal',
-		'com.dropbox.Client'
-	];
+	let { startMenuOpen = false, class: className }: { startMenuOpen?: boolean; class?: string } =
+		$props();
 </script>
 
-<section class="flex flex-col items-center gap-4">
+<section class={cn('flex flex-col items-center gap-6', className)}>
 	<Card.Root class="w-full p-0">
-		<Desktop.Root wallpaper={rays} darkWallpaper={raysDark}>
+		<Desktop.Root wallpaper={rays} darkWallpaper={raysDark} {startMenuOpen}>
 			<Desktop.DolphinWindow class="absolute top-[7%] left-[10%] max-h-[calc(93%-5rem)] w-[52%]" />
 			<Desktop.ArcWindow
 				icon={arc}
@@ -89,5 +76,13 @@
 			</Desktop.Taskbar>
 		</Desktop.Root>
 	</Card.Root>
-	<Button href="/screenshots" variant="ghost">{m.downloads_desktop_see_more()}</Button>
+	<Button
+		href={resolve('/screenshots')}
+		variant="ghost"
+		size="sm"
+		class="text-marketing-primary dark:text-link"
+	>
+		{m.downloads_desktop_see_more()}
+		<IconChevronRight />
+	</Button>
 </section>

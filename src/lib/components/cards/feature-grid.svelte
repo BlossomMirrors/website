@@ -7,20 +7,18 @@
 		cols = 2,
 		gap = 'md',
 		size = 'md',
-		stagger = 70,
 		class: className
 	}: {
 		items: Feature[];
 		cols?: GridCols;
 		gap?: GridGap;
 		size?: FeatureCardSize;
-		stagger?: number;
 		class?: string;
 	} = $props();
 </script>
 
 <Grid {cols} {gap} class={className}>
-	{#each items as item, i (item.title)}
-		<FeatureCard {...item} {size} reveal={i * stagger} />
+	{#each items as item (item.title)}
+		<FeatureCard {...item} {size} />
 	{/each}
 </Grid>

@@ -34,7 +34,7 @@
 
 <section class={className}>
 	<Split {reverse} class={splitClass} {aside}>
-		<SectionHeader {title} {body} {icon} {size} {heading} {actions} reveal={false}>
+		<SectionHeader {title} {body} {icon} {size} {heading} {actions}>
 			{@render children?.()}
 		</SectionHeader>
 	</Split>

@@ -86,8 +86,8 @@
 			{
 				heading: labels.organization,
 				links: [
-					{ label: labels.blog, href: "https://blossom.computer/blog" },
-					{ label: labels.partner, href: "https://blossom.computer/partner" },
+					{ label: labels.blog, href: "/blog" },
+					{ label: labels.partner, href: "/partner" },
 					{ label: labels.privacy, href: "/privacy" },
 				],
 			},

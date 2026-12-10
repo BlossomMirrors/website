@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { reveal as revealAction } from '$lib/actions/reveal';
 	import * as m from '$lib/paraglide/messages';
 	import { Users } from '@lucide/svelte';
 	import * as Tooltip from '$lib/components/ui/tooltip/index.js';
@@ -7,11 +6,9 @@
 
 	let {
 		shot,
-		reveal = 0,
 		onclick
 	}: {
 		shot: Screenshot;
-		reveal?: number | false;
 		onclick?: () => void;
 	} = $props();
 </script>
@@ -21,7 +18,6 @@
 	class="group cursor-pointer overflow-hidden rounded-md border border-border"
 	{onclick}
 	aria-label={shot.name}
-	use:revealAction={reveal}
 >
 	<div class="aspect-video overflow-hidden bg-muted">
 		<enhanced:img

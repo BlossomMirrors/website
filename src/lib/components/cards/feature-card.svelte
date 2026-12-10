@@ -28,9 +28,8 @@
 		href,
 		cta,
 		size = 'md',
-		reveal = false,
 		class: className
-	}: Feature & { size?: FeatureCardSize; reveal?: number | false; class?: string } = $props();
+	}: Feature & { size?: FeatureCardSize; class?: string } = $props();
 
 	const paddings: Record<FeatureCardSize, string> = {
 		sm: 'p-6',
@@ -39,7 +38,7 @@
 	};
 </script>
 
-<Card {href} {reveal} class={cn('flex h-full flex-col gap-6', paddings[size], className)}>
+<Card {href} class={cn('flex h-full flex-col gap-6', paddings[size], className)}>
 	<div class={cn('flex flex-1 flex-col', size === 'sm' ? 'gap-4' : 'gap-5')}>
 		{#if icon}
 			<IconTile {icon} size={size === 'sm' ? 'sm' : 'md'} />

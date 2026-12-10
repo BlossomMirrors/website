@@ -1,11 +1,11 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
-	import { reveal } from '$lib/actions/reveal';
 	import { AppIcon } from '$lib/components/ui/app-icon';
 	import { arcApi } from '$lib/components/ui/arc-app';
 	import { Badge } from '$lib/components/ui/badge';
 	import AmbientVideo from '$lib/components/media/ambient-video.svelte';
-	import SplitSection from '$lib/components/page/split-section.svelte';
+	import Heading from '$lib/components/typography/heading.svelte';
+	import Lead from '$lib/components/typography/lead.svelte';
 	import googlePlayGames from '$lib/assets/apps/google-play-games.svg';
 
 	// Not in the Arc Store yet, so it brings its own icon
@@ -22,26 +22,26 @@
 	];
 </script>
 
-<SplitSection
-	title={[m.gaming_header1(), m.gaming_header2()]}
-	body={m.gaming_description()}
-	class="py-10 md:py-16"
-	splitClass="md:gap-16"
->
-	<div class="flex flex-wrap gap-2" use:reveal={100}>
-		{#each launchers as launcher (launcher.id)}
-			<Badge variant="secondary">
-				<AppIcon
-					src={launcher.icon ?? `${arcApi}/${encodeURIComponent(launcher.id)}/icon`}
-					data-icon="inline-start"
-					class="size-4"
-				/>
-				{launcher.name}
-			</Badge>
-		{/each}
+<!-- Deliberately smaller than the feature sections: gaming is a bonus, not the focus -->
+<section class="grid items-center gap-8 md:grid-cols-12 md:gap-10">
+	<div class="flex flex-col items-start gap-6 md:col-span-6 lg:col-span-7">
+		<Heading size="md" text={[m.gaming_header1(), m.gaming_header2()]} />
+		<Lead>{m.gaming_description()}</Lead>
+		<div class="flex flex-wrap gap-2">
+			{#each launchers as launcher (launcher.id)}
+				<Badge variant="secondary">
+					<AppIcon
+						src={launcher.icon ?? `${arcApi}/${encodeURIComponent(launcher.id)}/icon`}
+						data-icon="inline-start"
+						class="size-4"
+					/>
+					{launcher.name}
+				</Badge>
+			{/each}
+		</div>
 	</div>
-
-	{#snippet aside()}
+	<!-- The clip is 720px wide, so it never grows past that and stays sharp -->
+	<div class="md:col-span-6 lg:col-span-5">
 		<AmbientVideo src="/gaming.webm" />
-	{/snippet}
-</SplitSection>
+	</div>
+</section>

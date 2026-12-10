@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { reveal } from '$lib/actions/reveal';
 	import * as m from '$lib/paraglide/messages';
 	import StatCard from '$lib/components/cards/stat-card.svelte';
 
@@ -11,8 +10,8 @@
 	];
 </script>
 
-<div class="grid grid-cols-2 gap-4" use:reveal={120}>
-	{#each stats as stat, i (stat.label)}
-		<StatCard value={stat.value} label={stat.label} reveal={i * 80} />
+<div class="grid grid-cols-2 gap-4">
+	{#each stats as stat (stat.label)}
+		<StatCard value={stat.value} label={stat.label} />
 	{/each}
 </div>

@@ -4,14 +4,13 @@
 	import LockOpenIcon from '@lucide/svelte/icons/lock-open';
 	import glyphField from '$lib/assets/marketing/glyph-field.png';
 	import FeatureCard from '$lib/components/cards/feature-card.svelte';
-	import Section from '$lib/components/page/section.svelte';
+	import FeatureSection from '$lib/components/page/feature-section.svelte';
 	import { PixelTrail } from '$lib/components/ui/pixel-trail';
 </script>
 
-<Section
+<FeatureSection
 	title={[m.sovereignty_header1(), m.sovereignty_header2()]}
 	body={m.sovereignty_body()}
-	class="py-10 md:py-16"
 >
 	<div class="grid gap-4 lg:grid-cols-3">
 		<PixelTrail
@@ -43,4 +42,4 @@
 			size="sm"
 		/>
 	</div>
-</Section>
+</FeatureSection>

@@ -55,8 +55,10 @@ export class ArcAppState {
 		return this.#data.promise;
 	}
 
+	// No "//": after it the browser parses a host, and IDs like lutris:affinity-studio
+	// would turn into an invalid port. Arc accepts both forms.
 	get url() {
-		return `appstream://${this.#id()}`;
+		return `appstream:${this.#id()}`;
 	}
 
 	get iconUrl() {

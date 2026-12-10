@@ -8,7 +8,7 @@
 	import Gaming from './gaming.svelte';
 
 	import Sovereignty from './sovereignty.svelte';
-	import DownloadCta from './download-cta.svelte';
+	import DownloadCta from '$lib/components/sections/download-cta.svelte';
 	import Faq from './faq.svelte';
 	import GameCopyright from './game-copyright.svelte';
 	import NewsletterToast from './newsletter-toast.svelte';
@@ -18,15 +18,14 @@
 
 <PageMeta title="BlossomOS" />
 
-<div class="flex flex-col gap-16">
+<div class="flex flex-col gap-28 md:gap-40">
 	<Hero os={data.os} />
 	<ArcSection />
 	<Design />
 	<Crt />
 	<Sovereignty />
-	<Gaming />
-
 	<CommunitySection />
+	<Gaming />
 	<DownloadCta />
 	<Faq />
 	<GameCopyright />

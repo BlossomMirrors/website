@@ -372,20 +372,6 @@
 	animation-timing-function: ease;
 }
 
-[data-reveal] {
-	transition:
-		opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-		transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-[data-reveal='pending'] {
-	opacity: 0;
-	transform: translateY(40px);
-}
-[data-reveal='done'] {
-	opacity: 1;
-	transform: translateY(0);
-}
-
 @theme {
 	--animate-spin-slow: spin 16s linear infinite;
 	--animate-float: float 6s ease-in-out infinite;

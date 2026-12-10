@@ -11,6 +11,8 @@ export const PAGES: { path: string; title: string }[] = [
 	{ path: '/downloads', title: 'Downloads' },
 	{ path: '/screenshots', title: 'Screenshots' },
 	{ path: '/events', title: 'Events' },
+	{ path: '/blog', title: 'Blog' },
+	{ path: '/partner', title: 'Partner with us' },
 	{ path: '/privacy', title: 'Privacy Policy' }
 ];
 

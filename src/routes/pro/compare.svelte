@@ -3,7 +3,7 @@
 	import * as m from '$lib/paraglide/messages';
 	import Section from '$lib/components/page/section.svelte';
 	import TextLink from '$lib/components/elements/text-link.svelte';
-	import { Switch } from '$lib/components/ui/switch';
+	import IconCheck from '@tabler/icons-svelte/icons/check';
 
 	type Cell = string | true;
 
@@ -27,7 +27,8 @@
 
 {#snippet cell(value: Cell)}
 	{#if value === true}
-		<span inert><Switch checked aria-label={m.pro_compare_included()} /></span>
+		<IconCheck class="size-5 text-marketing-primary dark:text-link" stroke={2.5} />
+		<span class="sr-only">{m.pro_compare_included()}</span>
 	{:else}
 		{value}
 	{/if}

@@ -4,20 +4,17 @@
 </script>
 
 <script lang="ts">
-	import { reveal as revealAction } from '$lib/actions/reveal';
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils';
 
 	let {
 		cols = 2,
 		gap = 'md',
-		reveal = false,
 		class: className,
 		children
 	}: {
 		cols?: GridCols;
 		gap?: GridGap;
-		reveal?: number | false;
 		class?: string;
 		children: Snippet;
 	} = $props();
@@ -36,6 +33,6 @@
 	};
 </script>
 
-<div class={cn('grid', colClasses[cols], gapClasses[gap], className)} use:revealAction={reveal}>
+<div class={cn('grid', colClasses[cols], gapClasses[gap], className)}>
 	{@render children()}
 </div>

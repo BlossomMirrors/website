@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { reveal as revealAction } from '$lib/actions/reveal';
 	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import RadioIcon from '@lucide/svelte/icons/radio';
 	import * as m from '$lib/paraglide/messages';
@@ -11,9 +10,8 @@
 	let {
 		event,
 		live = false,
-		reveal = 0,
 		class: className
-	}: { event: Event; live?: boolean; reveal?: number | false; class?: string } = $props();
+	}: { event: Event; live?: boolean; class?: string } = $props();
 </script>
 
 <div
@@ -22,7 +20,6 @@
 		live ? 'border-destructive/30 bg-destructive/5' : 'border-border bg-card',
 		className
 	)}
-	use:revealAction={reveal}
 >
 	{#if event.image}
 		<img src={event.image} alt={event.title} class="h-40 w-full object-cover" />

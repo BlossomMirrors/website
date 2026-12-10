@@ -12,17 +12,11 @@
 	let {
 		items,
 		label,
-		reveal = false,
-		delay = 0,
-		stagger = 60,
 		pillClass,
 		class: className
 	}: {
 		items: Chip[];
 		label?: string;
-		reveal?: boolean;
-		delay?: number;
-		stagger?: number;
 		pillClass?: string;
 		class?: string;
 	} = $props();
@@ -33,8 +27,8 @@
 		<p class="text-sm font-medium text-muted-foreground">{label}</p>
 	{/if}
 	<div class="flex flex-wrap gap-3">
-		{#each items as item, i (item.label)}
-			<Pill class={pillClass} reveal={reveal ? delay + i * stagger : false}>
+		{#each items as item (item.label)}
+			<Pill class={pillClass}>
 				{#if item.img}
 					<enhanced:img src={item.img} alt="" sizes="16px" class="size-4 object-contain" />
 				{:else if item.icon}

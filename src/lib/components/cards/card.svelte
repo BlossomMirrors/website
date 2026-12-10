@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { reveal as revealAction } from '$lib/actions/reveal';
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils';
 	import SmartLink from '$lib/components/elements/smart-link.svelte';
@@ -7,20 +6,13 @@
 
 	let {
 		href,
-		reveal = false,
 		class: className,
 		children
-	}: { href?: string; reveal?: number | false; class?: string; children: Snippet } = $props();
-
-	let ref = $state<HTMLElement | null>(null);
-
-	$effect(() => {
-		if (!href && ref) return revealAction(ref, reveal)?.destroy;
-	});
+	}: { href?: string; class?: string; children: Snippet } = $props();
 </script>
 
 {#if href}
-	<div class="h-full" use:revealAction={reveal}>
+	<div class="h-full">
 		<SmartLink {href} class="group block h-full">
 			<Card
 				class={cn(
@@ -33,7 +25,7 @@
 		</SmartLink>
 	</div>
 {:else}
-	<Card bind:ref class={cn('gap-0', className)}>
+	<Card class={cn('gap-0', className)}>
 		{@render children()}
 	</Card>
 {/if}

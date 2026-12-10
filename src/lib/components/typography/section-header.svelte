@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { reveal as revealAction } from '$lib/actions/reveal';
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils';
 	import Heading, { type HeadingSize, type HeadingText } from './heading.svelte';
@@ -15,7 +14,6 @@
 		size = 'lg',
 		level = 2,
 		align = 'left',
-		reveal = 0,
 		class: className,
 		heading,
 		actions,
@@ -28,7 +26,6 @@
 		size?: HeadingSize;
 		level?: 1 | 2;
 		align?: 'left' | 'center';
-		reveal?: number | false;
 		class?: string;
 		heading?: Snippet;
 		actions?: Snippet;
@@ -44,7 +41,6 @@
 
 <div
 	class={cn('flex flex-col gap-8', center && 'text-center', className)}
-	use:revealAction={reveal}
 >
 	<div class={cn('flex flex-col', bodyGap)}>
 		<div class={cn('flex flex-col', level === 1 ? 'gap-6' : 'gap-4')}>

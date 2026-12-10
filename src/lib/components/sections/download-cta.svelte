@@ -16,7 +16,7 @@
 	];
 </script>
 
-<section class="py-10 md:py-16">
+<section>
 	<div class="@container/cta relative isolate mx-[calc(50%-50vw)]">
 		<PixelTrail
 			pixelClass="bg-marketing-secondary"
@@ -54,7 +54,7 @@
 						{m.cta_download()}
 					</a>
 					{#each pointers as pointer (pointer)}
-						<img src={leftPtr} alt="" class="pointer-events-none absolute size-8 {pointer}" />
+						<img src={leftPtr} alt="" class="pointer-events-none absolute size-8 max-sm:hidden {pointer}" />
 					{/each}
 				</div>
 				<a
