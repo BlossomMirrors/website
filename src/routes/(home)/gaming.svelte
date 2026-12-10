@@ -6,8 +6,10 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import AmbientVideo from '$lib/components/media/ambient-video.svelte';
 	import SplitSection from '$lib/components/page/split-section.svelte';
+	import googlePlayGames from '$lib/assets/apps/google-play-games.svg';
 
-	const launchers = [
+	// Not in the Arc Store yet, so it brings its own icon
+	const launchers: { id: string; name: string; icon?: string }[] = [
 		{ id: 'com.valvesoftware.Steam', name: 'Steam' },
 		{ id: 'com.epicgames.launcher', name: 'Epic Games' },
 		{ id: 'com.mojang.Minecraft', name: 'Minecraft' },
@@ -15,6 +17,7 @@
 		{ id: 'lutris:ubisoft-connect-latest', name: 'Ubisoft Connect' },
 		{ id: 'lutris:ea-app-standard', name: 'EA app' },
 		{ id: 'io.itch.itch', name: 'itch.io' },
+		{ id: 'google-play-games', name: m.gaming_google_play_games(), icon: googlePlayGames },
 		{ id: 'net.lutris.Lutris', name: 'Lutris' }
 	];
 </script>
@@ -29,7 +32,7 @@
 		{#each launchers as launcher (launcher.id)}
 			<Badge variant="secondary">
 				<AppIcon
-					src="{arcApi}/{encodeURIComponent(launcher.id)}/icon"
+					src={launcher.icon ?? `${arcApi}/${encodeURIComponent(launcher.id)}/icon`}
 					data-icon="inline-start"
 					class="size-4"
 				/>
